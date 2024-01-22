@@ -6,6 +6,10 @@ Developed by [Sanja](https://github.com/sanjasm). For inquiries, feel free to re
 ## Related Project
 Explore [alps.net.api](https://github.com/I2PM/alps.net.api), the original C# project that inspired this work. This project extends its capabilities by incorporating support for the Neo4J graph database
 
+## License
+This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
+
+
 ---
 
 © [Sanja](https://github.com/sanjasm), [2024]. All rights reserved.
