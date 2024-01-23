@@ -28,7 +28,7 @@ once in the executing assembly.
 The ReflectiveEnumerator will only use classes if the following conditions are fulfilled:
 
 - The class is a child class of the PASSProcessModelElement class
-- The class has a **public** default constructor(without parameters). _This condition exists because the code creates initially an empty instance of each class. These empty instances are stored in the parsing dictionary._
+- The class has a **public** default constructor. _This condition exists because the code creates initially an empty instance of each class. These empty instances are stored in the parsing dictionary._
 - The class must override the method
 
 `IParseablePASSProcessModelElement getParsedInstance();`
