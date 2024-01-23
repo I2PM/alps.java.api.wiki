@@ -72,19 +72,19 @@ inherited by interface [IParseablePASSProcessModelElement](https://github.com/sa
 
 The parsing dictionary will now contain 2 instances for the ontology class name "FullySpecifiedSubject". The factory finally decides which class is taken to create new instances. To assure that the new class is chosen, it is best to create an own factory (i.e. extend the [BasicPASSProcessModelElementFactory](https://github.com/sanjasm/alps.java.api/blob/master/src/main/java/alps/java/api/parsing/BasicPASSProcessModelElementFactory.java)). It might look like this:
 
-public class VisioClassFactory extends BasicPASSProcessModelElementFactory
-    {
-        @Override
-        protected Map.Entry<IParseablePASSProcessModelElement, String> decideForElement
-            (Map<IParseablePASSProcessModelElement, String> possibleElements)
-        {
-            for(Map.Entry<IParseablePASSProcessModelElement, String> pair in possibleElements.entrySet())
-            {
-                if(pair.Key instanceof IVisioExportable) return pair;
-            }
-            return super.decideForElement(possibleElements);
-        }
-    }
+`public class VisioClassFactory extends BasicPASSProcessModelElementFactory`
+    `{`
+        `@Override`
+        `protected Map.Entry<IParseablePASSProcessModelElement, String> decideForElement`
+            `(Map<IParseablePASSProcessModelElement, String> possibleElements)`
+        `{`
+            `for(Map.Entry<IParseablePASSProcessModelElement, String> pair in possibleElements.entrySet())`
+            `{`
+                `if(pair.Key instanceof IVisioExportable) return pair;`
+            `}`
+            `return super.decideForElement(possibleElements);`
+        `}`
+    `}`
 
 the factory can then be injected into the importer calling
 
