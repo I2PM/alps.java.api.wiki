@@ -21,15 +21,14 @@ Once we have our own implementation of ontology classes (like in the image above
 
 The importer searches for possible classes using the [ReflectiveEnumerator]() class. The ReflectiveEnumerator only searches inside the library's assembly for classes. To register the current project's assembly, assuming your assembly file is called Main, call the static method
 
-`Class<?> executingClass = Main.class;`
-`ReflectiveEnumerator.addClassToCheckForTypes(executingClass);`
+`ReflectiveEnumerator.addClassToCheckForTypes(Main.class);`
 
 once in the executing assembly.
 
 The ReflectiveEnumerator will only use classes if the following conditions are fulfilled:
 
 - The class is a child class of the PASSProcessModelElement class
-- The class has a **public** default constructor(without parameters). _This condition exists because the enumerator creates initially an empty instance of each class. These empty instances are stored in the parsing dictionary._
+- The class has a **public** default constructor(without parameters). _This condition exists because the code creates initially an empty instance of each class. These empty instances are stored in the parsing dictionary._
 - The class must override the method
 
 `IParseablePASSProcessModelElement getParsedInstance();`
@@ -41,16 +40,15 @@ The class then should look like this:
 public class VisioFullySpecifiedSubject extends FullySpecifiedSubject implements IVisioExportableWithShape
     {
         private Visio.Shape shape;
-        
-        // Protected Constructor for getParsedInstance(), so no parameters will be set here or in base implementation
-        protected VisioFullySpecifiedSubject() {}
+        // the constructor that is used for  the method getParsedInstance() and also for creating an empty class instance for the java class tree
+        public VisioFullySpecifiedSubject() {}
 
-        // All parameters are nullable or define a default value
-        public VisioFullySpecifiedSubject(string exampleBaseArgument){
+        // another constructor
+        public VisioFullySpecifiedSubject(String exampleBaseArgument){
             super(exampleBaseArgument);
         }
-
-        public override IParseablePASSProcessModelElement getParsedInstance()
+        @Override
+        public IParseablePASSProcessModelElement getParsedInstance()
         {
             return new VisioFullySpecifiedSubject();
         }
