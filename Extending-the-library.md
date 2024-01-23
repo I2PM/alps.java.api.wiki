@@ -15,7 +15,7 @@ Example: A model should be loaded and exported to Visio for visualization. There
 
 
 ### Solution Part 1: Modify the new class
-To understand this, it cannot hurt to take a look on how the ontology parser works. Read more about it in [Import: Understanding the parser]().
+To understand this, it cannot hurt to take a look on how the ontology parser works. Read more about it in [Import: Understanding the parser](https://github.com/sanjasm/alps.java.api/wiki/Import-Export-(Parsing)#additional-understanding-the-parser).
 
 Once we have our own implementation of ontology classes (like in the image above a class `VisioFullySpecifiedSubject` extending the basic implementation `FullySpecifiedSubject` from the library), we can modify the parser to parse the ontology classes to our implementation.
 
