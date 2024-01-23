@@ -3,9 +3,17 @@
 ### Unique ID
 The interface `IPASSProcessModelElement` represents all classes that can act as model element and therefor can be contained by a PASS process model. Inside a model, every element must have a unique identifier to function properly. This identifier is called the model component ID.
 
-All constructors of classes extending the standard` PASSProcessModelElement` class contain an argument `String labelForID = null`. Internally, this label is used to generate a unique ID using the label. The same result may be achieved by calling `String createUniqueModelComponentID(String labelForID = null, boolean addLabel = true);` with the desired label. The model component ID created this way will always be unique, as it consists of the label as well as generated [guid](https://de.wikipedia.org/wiki/Globally_Unique_Identifier).
+All constructors of classes extending the standard` PASSProcessModelElement` class contain an argument `String labelForID`. Internally, this label is used to generate a unique ID using the label. The same result may be achieved by calling 
+```java
+String createUniqueModelComponentID(String labelForID, boolean addLabel);
+```
+with the desired label. The model component ID created this way will always be unique, as it consists of the label as well as generated [guid](https://de.wikipedia.org/wiki/Globally_Unique_Identifier).
 
-If the modeled ID should be exactly as specified by the modeling person, the method `void setModelComponentID(string id);` can be used. The caller of this function then is responsible for securing the uniqueness of the ID.
+If the modeled ID should be exactly as specified by the modeling person, the method 
+```java
+void setModelComponentID(String id);
+```
+can be used. The caller of this function then is responsible for securing the uniqueness of the ID.
 
 ## The model
 A PASS process model is represented by the `IPASSProcessModel` interface. The `PASSProcessModel` provides the standard functionality to model. Every action that is being modeled inside the model will as well be updated in an underlying triple store graph that the `PASSProcessModel` instance contains.
@@ -14,6 +22,7 @@ When creating a model, a baseURI must be provided as string. This uri is used as
 
 Example code to create a Fully Specified Subject onto the base layer of the current model:
 
+```java
 IPASSProcessModel model = new PASSProcessModel("http://www.example.com/exampleBaseURI", "labelForMyModel");
 IModelLayer layer = new ModelLayer(model, "labelForMyLayer");
 
@@ -21,11 +30,21 @@ IModelLayer layer = new ModelLayer(model, "labelForMyLayer");
 // but the layer is currently not the base layer
 model.setBaseLayer(layer);
 IFullySpecifiedSubject subject = new FullySpecifiedSubject(layer, "John");
-
-As seen here must the layer not be added to the model by calling `model.addElement(layer)` (and the subject must not be added explicitly to the layer) because model (and layer) are passed via constructor. The elements then add themselves. It is however possible to pass null in the constructor and add the element later to the containing element.
+```
+As seen here must the layer not be added to the model by calling 
+```java
+model.addElement(layer)
+```
+(and the subject must not be added explicitly to the layer) because model (and layer) are passed via constructor. The elements then add themselves. It is however possible to pass null in the constructor and add the element later to the containing element.
 
 ## Behavior upon delete
-Every time an element might or will be removed from another element it was in relation with, a cascading delete can be triggered. A method that might remove the relation to another element contains the parameter `int removeCascadeDepth = 0`. This might sometimes be more obvious, i.e. in `void removeIncomingTransition(string modelCompID, int removeCascadeDepth = 0)` in interface `IState`, sometimes less, i.e. in `void setTargetState(IState targetState, int removeCascadeDepth = 0);`
+Every time an element might or will be removed from another element it was in relation with, a cascading delete can be triggered. A method that might remove the relation to another element contains the parameter `int removeCascadeDepth`. This might sometimes be more obvious, i.e. in 
+```java
+void removeIncomingTransition(string modelCompID, int removeCascadeDepth)
+``` in interface `IState`, sometimes less, i.e. in 
+```java
+void setTargetState(IState targetState, int removeCascadeDepth);
+```
 
 An element being removed is asked for adjacent elements that will be removed as well. The adjacent elements are asked the same, only with removeCascadeDepth-1. The recursion ends when a depth of 0 is reached.
 
@@ -35,7 +54,8 @@ The parameter specifies how often a remove operation should cascade. Every eleme
 
 See the following example where a **Send State** is being **removed** from a behavior:
 
-// Picture
+![Delete Behavior Explanation](https://github.com/sanjasm/alps.java.api/blob/master/DeleteBehavior.jpg?raw=true)
+(Source: [alps.java.api](https://github.com/I2PM/alps.net.api/wiki/Modeling))
 
 There are 3 possibilities to remove this state:
 
