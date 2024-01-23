@@ -5,7 +5,7 @@
 - [Import Export (Parsing)](https://github.com/sanjasm/alps.java.api/wiki/Import-Export-(Parsing))
 - [Modeling](https://github.com/sanjasm/alps.java.api/wiki/Modeling)
 
-## Weitere Ressourcen
+## More Ressources
 
 - [Repository](https://github.com/sanjasm/alps.java.api)
 - [Repository of alps.net.api](https://github.com/I2PM/alps.net.api)
