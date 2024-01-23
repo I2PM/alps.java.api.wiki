@@ -8,7 +8,7 @@ When importing or exporting, all filepaths can be passed as full or relative pat
 ## Import
 The import behavior of the class is not static, but relies on the pre-loaded PASS and ALPS structure. So to be able to import models from an ontology correctly, the Standard PASS and the abstract layered PASS files the models depend on must be loaded first. To load these structure-defining files, the method
 ```java
-public void loadOWLParsingStructure(List<String> filepathsToOWLFiles)
+loadOWLParsingStructure(List<String> filepathsToOWLFiles)
 ``` 
 
 should be used.
