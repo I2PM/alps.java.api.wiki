@@ -11,7 +11,8 @@ As described in [Import](https://github.com/sanjasm/alps.java.api/wiki/Import-Ex
 
 Example: A model should be loaded and exported to Visio for visualization. Therefore, every model element should also contain a corresponding VisioShape representing this model element. All model elements should not be parsed to the standard library implementation, but to a new, self-defined Visio implementation
 
-//Picture
+![ExtendVisioSubject](https://github.com/sanjasm/alps.java.api/blob/master/ExtendVisioSubject.png?raw=true)
+(Source: [alps.java.api](https://github.com/I2PM/alps.net.api/wiki/Extending-the-library))
 
 
 ### Solution Part 1: Modify the new class
