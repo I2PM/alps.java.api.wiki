@@ -19,11 +19,7 @@ To understand this, it cannot hurt to take a look on how the ontology parser wor
 
 Once we have our own implementation of ontology classes (like in the image above a class `VisioFullySpecifiedSubject` extending the basic implementation `FullySpecifiedSubject` from the library), we can modify the parser to parse the ontology classes to our implementation.
 
-The importer searches for possible classes using the [ReflectiveEnumerator](https://github.com/sanjasm/alps.java.api/blob/master/src/main/java/alps/java/api/util/ReflectiveEnumerator.java) class. The ReflectiveEnumerator only searches inside the library's assembly for classes. To register the current project's assembly, assuming your assembly file is called Main, call the static method
-
-`ReflectiveEnumerator.addClassToCheckForTypes(Main.class);`
-
-once in the executing assembly.
+The importer searches for possible classes using the [ReflectiveEnumerator](https://github.com/sanjasm/alps.java.api/blob/master/src/main/java/alps/java/api/util/ReflectiveEnumerator.java) class. The ReflectiveEnumerator only searches inside the library's assembly for classes. 
 
 The ReflectiveEnumerator will only use classes if the following conditions are fulfilled:
 
