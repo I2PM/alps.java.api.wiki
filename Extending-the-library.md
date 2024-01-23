@@ -66,11 +66,11 @@ public class VisioFullySpecifiedSubject extends FullySpecifiedSubject implements
 
 Now, the parser knows about the class. To pair it with the right ontology class, the method
 `string getClassName();`
-inherited by interface [IParseablePASSProcessModelElement]() must return the name of the ontology class. As we extend the standard implementation of the FullySpecifiedSubject in our example, this condition is already fulfilled.
+inherited by interface [IParseablePASSProcessModelElement](https://github.com/sanjasm/alps.java.api/blob/master/src/main/java/alps/java/api/parsing/IParseablePASSProcessModelElement.java) must return the name of the ontology class. As we extend the standard implementation of the FullySpecifiedSubject in our example, this condition is already fulfilled.
 
 ### Solution Part 2: Changing the class factory of the parser
 
-The parsing dictionary will now contain 2 instances for the ontology class name "FullySpecifiedSubject". The factory finally decides which class is taken to create new instances. To assure that the new class is chosen, it is best to create an own factory (i.e. extend the [BasicPASSProcessModelElementFactory]()). It might look like this:
+The parsing dictionary will now contain 2 instances for the ontology class name "FullySpecifiedSubject". The factory finally decides which class is taken to create new instances. To assure that the new class is chosen, it is best to create an own factory (i.e. extend the [BasicPASSProcessModelElementFactory](https://github.com/sanjasm/alps.java.api/blob/master/src/main/java/alps/java/api/parsing/BasicPASSProcessModelElementFactory.java)). It might look like this:
 
 public class VisioClassFactory extends BasicPASSProcessModelElementFactory
     {
@@ -96,4 +96,4 @@ The described solution is dynamical. Single classes must not be registered and t
 
 ### Extending the ontology class tree as well
 
-The previous solution covers only scenarios where the loaded ontology is unchanged and only the C# implementations are extended by new classes. It is as well possible to write new ontology classes and parse those classes to own java class instances. To do so, it is important to remember that the parser performs a 1 on 1 mapping on both generated trees. This way, it is only possible for a new java class to be mapped with a new ontology class if they are in the same tree layer and extend the same classes (respectively java and ontology).
+The previous solution covers only scenarios where the loaded ontology is unchanged and only the Java implementations are extended by new classes. It is as well possible to write new ontology classes and parse those classes to own Java class instances. To do so, it is important to remember that the parser performs a 1 on 1 mapping on both generated trees. This way, it is only possible for a new Java class to be mapped with a new ontology class if they are in the same tree layer and extend the same classes (respectively java and ontology).
