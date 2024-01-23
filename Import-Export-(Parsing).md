@@ -79,7 +79,7 @@ inherited by [IParseablePASSProcessModelElement](https://github.com/sanjasm/alps
 - There are several Java classes that are valid representations for one ontology class: All classes being a valid representation are stored in the dictionary. This of course excludes more general classes, as all parent classes in Java will be valid representations as the parent classes are valid representations for one of the parent ontology classes.
 
 
-// Picture
+![ParserTreeExtension](https://github.com/sanjasm/alps.java.api/blob/master/ParserTreeExtensionJava.png?raw=true)
 
 ### Parsing an ontology model to instances
 Once the dictionary is generated completely, models can be passed using its provided information. For a each instance of an element in a model ontology, the parser asks a [IPASSProcessModelElementFactory](https://github.com/sanjasm/alps.java.api/blob/master/src/main/java/alps/java/api/parsing/IPASSProcessModelElementFactory.java) to create a suitable Java-instance of this element. The method
