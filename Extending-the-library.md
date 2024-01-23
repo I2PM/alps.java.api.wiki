@@ -7,7 +7,7 @@ Simple and straight forward, since the user only has to implement the given inte
 ***
 
 ## Scenario 2: Parse standard elements from an ontology to own/new implementations
-As described in [Import]() under section import, a model might be imported from an ontology. There are scenarios where a user might want that a standard model is parsed to special new classes containing additional functionality.
+As described in [Import](https://github.com/sanjasm/alps.java.api/wiki/Import-Export-(Parsing)#import) under section import, a model might be imported from an ontology. There are scenarios where a user might want that a standard model is parsed to special new classes containing additional functionality.
 
 Example: A model should be loaded and exported to Visio for visualization. Therefor, every model element should also contain a corresponding VisioShape representing this model element. All model elements should not be parsed to the standard library implementation, but to a new, self-defined Visio implementation
 
