@@ -28,12 +28,15 @@ The ReflectiveEnumerator will only use classes if the following conditions are f
 - The class has a **public** default constructor. _This condition exists because the code creates initially an empty instance of each class. These empty instances are stored in the parsing dictionary._
 - The class must override the method
 
-`IParseablePASSProcessModelElement getParsedInstance();`
+```java
+IParseablePASSProcessModelElement getParsedInstance();
+```
 
 It should return a new and fresh instance of the class. This method is used every time an ontology instance is parsed to a java instance.
 
 The class then should look like this:
 
+```java
 public class VisioFullySpecifiedSubject extends FullySpecifiedSubject implements IVisioExportableWithShape
     {
         private Visio.Shape shape;
@@ -60,32 +63,40 @@ public class VisioFullySpecifiedSubject extends FullySpecifiedSubject implements
             this.shape = shape;
         }
     }
+```
 
 Now, the parser knows about the class. To pair it with the right ontology class, the method
-`string getClassName();`
+
+```java
+String getClassName();
+```
 inherited by interface [IParseablePASSProcessModelElement](https://github.com/sanjasm/alps.java.api/blob/master/src/main/java/alps/java/api/parsing/IParseablePASSProcessModelElement.java) must return the name of the ontology class. As we extend the standard implementation of the FullySpecifiedSubject in our example, this condition is already fulfilled.
 
 ### Solution Part 2: Changing the class factory of the parser
 
 The parsing dictionary will now contain 2 instances for the ontology class name "FullySpecifiedSubject". The factory finally decides which class is taken to create new instances. To assure that the new class is chosen, it is best to create an own factory (i.e. extend the [BasicPASSProcessModelElementFactory](https://github.com/sanjasm/alps.java.api/blob/master/src/main/java/alps/java/api/parsing/BasicPASSProcessModelElementFactory.java)). It might look like this:
 
-`public class VisioClassFactory extends BasicPASSProcessModelElementFactory`
-    `{`
-        `@Override`
-        `protected Map.Entry<IParseablePASSProcessModelElement, String> decideForElement`
-            `(Map<IParseablePASSProcessModelElement, String> possibleElements)`
-        `{`
-            `for(Map.Entry<IParseablePASSProcessModelElement, String> pair in possibleElements.entrySet())`
-            `{`
-                `if(pair.Key instanceof IVisioExportable) return pair;`
-            `}`
-            `return super.decideForElement(possibleElements);`
-        `}`
-    `}`
+```java
+public class VisioClassFactory extends BasicPASSProcessModelElementFactory
+    {
+        @Override
+        protected Map.Entry<IParseablePASSProcessModelElement, String> decideForElement
+            (Map<IParseablePASSProcessModelElement, String> possibleElements)
+        {
+            for(Map.Entry<IParseablePASSProcessModelElement, String> pair in possibleElements.entrySet())
+            {
+                if(pair.Key instanceof IVisioExportable) return pair;
+            }
+            return super.decideForElement(possibleElements);
+        }
+    }
+```
 
 the factory can then be injected into the importer calling
 
-`importer.setModelElementFactory(new VisioClassFactory());`
+```java
+importer.setModelElementFactory(new VisioClassFactory());
+```
 
 Now the importer parses instances always to classes of type `IVisioExportableWithShape` if it finds matching classes.
 
