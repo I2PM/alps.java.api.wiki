@@ -31,7 +31,8 @@ IModelLayer layer = new ModelLayer(model, "labelForMyLayer");
 model.setBaseLayer(layer);
 IFullySpecifiedSubject subject = new FullySpecifiedSubject(layer, "John");
 ```
-As seen here must the layer not be added to the model by calling 
+As seen here must the layer not be added to the model by calling
+ 
 ```java
 model.addElement(layer)
 ```
@@ -41,7 +42,8 @@ model.addElement(layer)
 Every time an element might or will be removed from another element it was in relation with, a cascading delete can be triggered. A method that might remove the relation to another element contains the parameter `int removeCascadeDepth`. This might sometimes be more obvious, i.e. in 
 ```java
 void removeIncomingTransition(string modelCompID, int removeCascadeDepth)
-``` in interface `IState`, sometimes less, i.e. in 
+``` 
+in interface `IState`, sometimes less, i.e. in 
 ```java
 void setTargetState(IState targetState, int removeCascadeDepth);
 ```
