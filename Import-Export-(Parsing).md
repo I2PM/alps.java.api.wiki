@@ -39,7 +39,7 @@ paths.add("C:/Documents/PASS/abstract-layered-pass-ont.owl");
 io.loadOWLParsingStructure(paths);
 
 List<String> modelPaths = new ArrayList<>();
-modelPaths.add("C:\\Users\\sanja\\OneDrive\\Desktop\\Hiwi\\Testing\\ExportImportTest1Advanced.owl");
+modelPaths.add("C:/Documents/PASS/myModel.owl");
 // Here we can use loadModels method without the boolean parameter, because the StandardPASS and the ALPS file have been loaded before
 List<IPASSProcessModel> models = io.loadModels(modelPaths);
 ```
