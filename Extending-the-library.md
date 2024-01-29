@@ -7,20 +7,20 @@ Simple and straight forward, since the user only has to implement the given inte
 ***
 
 ## Scenario 2: Parse standard elements from an ontology to own/new implementations
-As described in [Import](https://github.com/sanjasm/alps.java.api/wiki/Import-Export-(Parsing)#import) under section import, a model might be imported from an ontology. There are scenarios where a user might want that a standard model is parsed to special new classes containing additional functionality.
+As described in [Import](https://github.com/I2PM/alps.java.api/wiki/Import-Export-(Parsing)#import) under section import, a model might be imported from an ontology. There are scenarios where a user might want that a standard model is parsed to special new classes containing additional functionality.
 
 Example: A model should be loaded and exported to Visio for visualization. Therefore, every model element should also contain a corresponding VisioShape representing this model element. All model elements should not be parsed to the standard library implementation, but to a new, self-defined Visio implementation
 
-![ExtendVisioSubject](https://github.com/sanjasm/alps.java.api/blob/master/ExtendVisioSubject.png?raw=true)
+![ExtendVisioSubject](https://github.com/I2PM/alps.java.api/blob/master/ExtendVisioSubject.png?raw=true)
 (Source: [alps.java.api](https://github.com/I2PM/alps.net.api/wiki/Extending-the-library))
 
 
 ### Solution Part 1: Modify the new class
-To understand this, it cannot hurt to take a look on how the ontology parser works. Read more about it in [Import: Understanding the parser](https://github.com/sanjasm/alps.java.api/wiki/Import-Export-(Parsing)#additional-understanding-the-parser).
+To understand this, it cannot hurt to take a look on how the ontology parser works. Read more about it in [Import: Understanding the parser](https://github.com/I2PM/alps.java.api/wiki/Import-Export-(Parsing)#additional-understanding-the-parser).
 
 Once we have our own implementation of ontology classes (like in the image above a class `VisioFullySpecifiedSubject` extending the basic implementation `FullySpecifiedSubject` from the library), we can modify the parser to parse the ontology classes to our implementation.
 
-The importer searches for possible classes using the [ReflectiveEnumerator](https://github.com/sanjasm/alps.java.api/blob/master/src/main/java/alps/java/api/util/ReflectiveEnumerator.java) class. The ReflectiveEnumerator only searches inside the library's assembly for classes. 
+The importer searches for possible classes using the [ReflectiveEnumerator](https://github.com/I2PM/alps.java.api/blob/master/src/main/java/alps/java/api/util/ReflectiveEnumerator.java) class. The ReflectiveEnumerator only searches inside the library's assembly for classes. 
 
 The ReflectiveEnumerator will only use classes if the following conditions are fulfilled:
 
@@ -70,11 +70,11 @@ Now, the parser knows about the class. To pair it with the right ontology class,
 ```java
 String getClassName();
 ```
-inherited by interface [IParseablePASSProcessModelElement](https://github.com/sanjasm/alps.java.api/blob/master/src/main/java/alps/java/api/parsing/IParseablePASSProcessModelElement.java) must return the name of the ontology class. As we extend the standard implementation of the FullySpecifiedSubject in our example, this condition is already fulfilled.
+inherited by interface [IParseablePASSProcessModelElement](https://github.com/I2PM/alps.java.api/blob/master/src/main/java/alps/java/api/parsing/IParseablePASSProcessModelElement.java) must return the name of the ontology class. As we extend the standard implementation of the FullySpecifiedSubject in our example, this condition is already fulfilled.
 
 ### Solution Part 2: Changing the class factory of the parser
 
-The parsing dictionary will now contain 2 instances for the ontology class name "FullySpecifiedSubject". The factory finally decides which class is taken to create new instances. To assure that the new class is chosen, it is best to create an own factory (i.e. extend the [BasicPASSProcessModelElementFactory](https://github.com/sanjasm/alps.java.api/blob/master/src/main/java/alps/java/api/parsing/BasicPASSProcessModelElementFactory.java)). It might look like this:
+The parsing dictionary will now contain 2 instances for the ontology class name "FullySpecifiedSubject". The factory finally decides which class is taken to create new instances. To assure that the new class is chosen, it is best to create an own factory (i.e. extend the [BasicPASSProcessModelElementFactory](https://github.com/I2PM/alps.java.api/blob/master/src/main/java/alps/java/api/parsing/BasicPASSProcessModelElementFactory.java)). It might look like this:
 
 ```java
 public class VisioClassFactory extends BasicPASSProcessModelElementFactory
