@@ -56,7 +56,7 @@ The parameter specifies how often a remove operation should cascade. Every eleme
 
 See the following example where a **Send State** is being **removed** from a behavior:
 
-![Delete Behavior Explanation](https://github.com/sanjasm/alps.java.api/blob/master/DeleteBehavior.jpg?raw=true)
+![Delete Behavior Explanation](https://github.com/I2PM/alps.java.api/blob/master/DeleteBehavior.jpg?raw=true)
 (Source: [alps.java.api](https://github.com/I2PM/alps.net.api/wiki/Modeling))
 
 There are 3 possibilities to remove this state:
